@@ -1,10 +1,11 @@
-from pydantic import BaseModel
 from typing import Dict, List
 
 import json
 
+from pydantic import BaseModel
 
 class Parameters(BaseModel):
+    """klasa parametrow"""
     apartments_json_path: str = 'data/apartments.json'
     tenants_json_path: str = 'data/tenants.json'
     transfers_json_path: str = 'data/transfers.json'
@@ -30,12 +31,12 @@ class Apartment(BaseModel):
     @staticmethod
     def from_json_file(file_path: str) -> Dict[str,'Apartment']:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path, 'r', encoding="utf-8") as file:
             data = json.load(file)
         assert isinstance(data, dict), "Expected a dictionary of apartments"
         return {key: Apartment(**apartment) for key, apartment in data.items()}
 
-    
+
 class Tenant(BaseModel):
     name: str
     apartment: str
@@ -95,13 +96,14 @@ class Bill(BaseModel):
     @staticmethod
     def from_json_file(file_path: str) -> List['Bill']:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path, 'r', encoding="utf-8") as file:
             data = json.load(file)
         assert isinstance(data, list), "Expected a list of bills"
         return [Bill(**bill) for bill in data]
 
 
 class ApartmentSettlement(BaseModel):
+    """Klasa apartment settlement"""
     key: str
     apartment: str
     month: int
@@ -112,6 +114,7 @@ class ApartmentSettlement(BaseModel):
 
 
 class TenantSettlement(BaseModel):
+    """klasa tenant settltment"""
     tenant: str
     apartment_settlement: str
     month: int
@@ -122,6 +125,7 @@ class TenantSettlement(BaseModel):
 
 
 class ApartmentEvent(BaseModel):
+    """klasa apartment event"""
     date: str
     apartment: str
     amount_pln: float | None = None
@@ -132,7 +136,7 @@ class ApartmentEvent(BaseModel):
     @staticmethod
     def from_json_file(file_path: str) -> List['ApartmentEvent']:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path, 'r', encoding="utf-8") as file:
             data = json.load(file)
         assert isinstance(data, list), "Expected a list of apartment events"
         return [ApartmentEvent(**event) for event in data]

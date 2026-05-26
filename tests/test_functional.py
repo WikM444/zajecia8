@@ -22,6 +22,8 @@ def test_debtors_calculation():
     debtors = manager.get_debtors('apart-polanka', 2025, 2)
     assert len(debtors) == 3
 
+    assert manager.get_debtors("klucz", 3000, 13) == ValueError("Month must be between 1 and 12") 
+
 
 def test_tax_calculation():
     manager = Manager(Parameters())
@@ -145,3 +147,19 @@ def test_transfer_valid_with_tenant_agreement():
     is_valid = manager.check_transfers_tenant()
     assert is_valid == False
 
+def test_get_settlement():
+    manager = Manager(Parameters())
+    assert manager.get_settlement("klucz", 3000, 13) == ValueError("Month must be between 1 and 12") 
+
+def test_has_bills():
+    manager = Manager(Parameters())
+    manager.has_any_bills("klucz", 3000, 13) == ValueError("Month must be between 1 and 12") or ValueError("Apartment key does not exist") 
+
+def test_generate_apartemnt_events_report():
+    manager = Manager(Parameters())
+    assert manager.generate_apartment_events_report("specjalnie_zly") == ValueError("Apartment key does not exist") 
+    assert manager.generate_apartment_events_report("apart-polanka")
+
+def test_load_additional_data():
+    manager = Manager(Parameters())
+    assert manager.load_additional_data()
